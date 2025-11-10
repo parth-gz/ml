@@ -1,0 +1,31 @@
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import LabelEncoder
+from sklearn.tree import DecisionTreeClassifier
+
+# Step 1 Load dataset (CSV provided in lab)
+data = pd.read_csv(data.csv)
+print(data.head())
+
+# Step 2 Separate features (X) and target (y)
+X = data.iloc[, -1]   # all columns except last
+y = data.iloc[, -1]    # last column 'Buys'
+
+# Step 3 Encode categorical data
+X = X.apply(LabelEncoder().fit_transform)
+y = LabelEncoder().fit_transform(y)
+
+print(nEncoded Data)
+print(X.head())
+
+# Step 4 Train Decision Tree Classifier
+model = DecisionTreeClassifier(criterion=entropy)
+model.fit(X, y)
+
+# Step 5 Predict for test data
+# Test case [Age21, Income=Low, Gender=Female, Marital=Married]
+# Encoded form may vary; here we assume label encoding order is same as training
+X_test = np.array([[1, 1, 0, 0]])   # Example encoded input
+y_pred = model.predict(X_test)
+
+print(nPrediction for test data, Buys if y_pred[0] == 1 else Does not Buy)

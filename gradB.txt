@@ -1,0 +1,44 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.metrics import accuracy_score
+
+# Step 1: Load dataset (any CSV or sklearn dataset)
+# Example: Using breast cancer dataset for simplicity
+from sklearn.datasets import load_breast_cancer
+data = load_breast_cancer()
+
+X = data.data
+y = data.target
+
+# Step 2: Split data into training and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Step 3: Create and train default Gradient Boost model
+gb_default = GradientBoostingClassifier()
+gb_default.fit(X_train, y_train)
+
+# Step 4: Evaluate default model
+y_pred_default = gb_default.predict(X_test)
+default_score = accuracy_score(y_test, y_pred_default)
+
+# Step 5: Tune hyperparameters using GridSearchCV
+params = {
+    'n_estimators': [50, 100, 150],
+    'learning_rate': [0.05, 0.1, 0.2],
+    'max_depth': [2, 3, 4]
+}
+
+grid = GridSearchCV(GradientBoostingClassifier(), param_grid=params, cv=3)
+grid.fit(X_train, y_train)
+
+# Step 6: Evaluate best model from GridSearch
+y_pred_grid = grid.best_estimator_.predict(X_test)
+grid_score = accuracy_score(y_test, y_pred_grid)
+
+# Step 7: Print results
+results = {
+    "Gradient-Boost Default Test Score": default_score,
+    "Gradient-Boost GridSearch Test Score": grid_score
+}
+print(results)

@@ -1,0 +1,31 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Step 1: Load dataset (Iris.csv)
+data = pd.read_csv("Iris.csv")   # or "Irisis.csv" as per your file
+print(data.head())
+
+# Step 2: Separate features and target
+X = data.iloc[:, 1:5]   # sepal length, sepal width, petal length, petal width
+y = data.iloc[:, 5]     # species
+
+# Step 3: Split data into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+
+# Step 4: Train the Naive Bayes model
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+# Step 5: Predict test results
+y_pred = model.predict(X_test)
+
+# Step 6: Evaluate model
+cm = confusion_matrix(y_test, y_pred)
+acc = accuracy_score(y_test, y_pred)
+
+print("\nConfusion Matrix:\n", cm)
+print("\nCorrect Predictions:", (y_pred == y_test).sum())
+print("False Predictions:", (y_pred != y_test).sum())
+print("Accuracy of Naive Bayes Classifier:", acc)

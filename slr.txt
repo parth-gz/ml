@@ -1,0 +1,45 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+# Step 1: Load Iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+target_names = iris.target_names
+
+# Step 2: Standardize the data
+scaler = StandardScaler()
+X_std = scaler.fit_transform(X)
+
+# Step 3: Apply PCA (reduce to 2 components)
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_std)
+
+# Step 4: Explained Variance
+print("Explained variance ratio:", pca.explained_variance_ratio_)
+print("Total variance retained: {:.2f}%".format(sum(pca.explained_variance_ratio_) * 100))
+
+# Step 5: Create DataFrame for visualization
+df_pca = pd.DataFrame(X_pca, columns=['PC1', 'PC2'])
+df_pca['target'] = y
+
+# Step 6: Plot 2D PCA Projection
+plt.figure(figsize=(8,6))
+for i, target_name in enumerate(target_names):
+    plt.scatter(
+        df_pca.loc[df_pca['target'] == i, 'PC1'],
+        df_pca.loc[df_pca['target'] == i, 'PC2'],
+        label=target_name, edgecolor='k', alpha=0.8
+    )
+
+plt.xlabel(f"Principal Component 1 ({pca.explained_variance_ratio_[0]*100:.1f}% var)")
+plt.ylabel(f"Principal Component 2 ({pca.explained_variance_ratio_[1]*100:.1f}% var)")
+plt.title("PCA Projection of IRIS Dataset (2 Components)")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()

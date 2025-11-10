@@ -1,0 +1,30 @@
+# Experiment 2: PCA on Iris Dataset
+from sklearn.datasets import load_iris
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+import matplotlib.pyplot as plt
+
+# Load Iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target
+target_names = iris.target_names
+
+# Step 1: Standardize data
+X_std = StandardScaler().fit_transform(X)
+
+# Step 2: Apply PCA (reduce to 2 features)
+pca = PCA(n_components=2)
+X_pca = pca.fit_transform(X_std)
+
+# Step 3: Print explained variance
+print("Explained variance ratio:", pca.explained_variance_ratio_)
+
+# Step 4: Plot PCA result
+for i, name in enumerate(target_names):
+    plt.scatter(X_pca[y == i, 0], X_pca[y == i, 1], label=name)
+plt.xlabel("Principal Component 1")
+plt.ylabel("Principal Component 2")
+plt.title("PCA - Iris Dataset (2D Projection)")
+plt.legend()
+plt.show()
